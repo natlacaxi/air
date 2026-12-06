@@ -26,8 +26,21 @@ jobs:
       - name: Localiser le site (dossier contenant sw.js)
         id: site
         run: |
-          SW=$(find . -name sw.js -not -path "./node_modules/*" -not -path "./.git/*" | head -n 1)
-          if [ -z "$SW" ]; then echo "sw.js introuvable : le site n'est pas dans le dépôt"; exit 1; fi
+          find_sw() { find . -name sw.js -not -path "./node_modules/*" -not -path "./.git/*" -not -path "./_unzipped/*" | head -n 1; }
+          SW=$(find_sw)
+          if [ -z "$SW" ]; then
+            # Aucun sw.js : le zip a peut-être été poussé tel quel, on le décompresse
+            ZIP=$(find . -maxdepth 2 -iname "*.zip" -not -path "./.git/*" | head -n 1)
+            if [ -n "$ZIP" ]; then
+              echo "Décompression de $ZIP"
+              mkdir _unzipped && unzip -q "$ZIP" -d _unzipped
+              SW=$(find _unzipped -name sw.js | head -n 1)
+            fi
+          fi
+          if [ -z "$SW" ]; then
+            echo "sw.js introuvable. Fichiers du dépôt :"; ls -la
+            exit 1
+          fi
           DIR=$(dirname "$SW")
           echo "Site trouvé dans : $DIR"
           echo "dir=$DIR" >> "$GITHUB_OUTPUT"
