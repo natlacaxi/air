@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TalcoAeronautics · Quiz des aéroports français</title>
+  <meta name="description" content="TalcoAeronautics : entraîne-toi à reconnaître les 30 principaux aéroports français (codes IATA, OACI, pistes). Installable, fonctionne hors-ligne.">
+  <meta name="theme-color" content="#070d1f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TalcoAeronautics">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+    <i class="stars s1"></i><i class="stars s2"></i>
+    <img class="fly f1" src="icons/plane.svg" alt="">
+    <img class="fly f2" src="icons/plane.svg" alt="">
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="TalcoAeronautics, accueil">
+      <img class="logo" src="icons/favicon.svg" alt="" width="36" height="36">
+      <span class="word">Talco<b>Aeronautics</b></span>
+    </a>
+    <button id="installBtn" class="install" type="button"><span aria-hidden="true">⬇</span> Installer l'app</button>
+  </header>
+
+  <main id="app">
+    <!-- Accueil -->
+    <section id="view-home" class="view" aria-labelledby="homeTitle">
+      <div class="hero">
+        <p class="eyebrow">30 aéroports · 6 modes · 100 % hors-ligne</p>
+        <h2 id="homeTitle">Deviens un pro des <span class="grad">aéroports français</span></h2>
+        <p class="lead">Codes IATA, codes OACI, pistes, régions : entraîne-toi en quelques minutes par jour.</p>
+        <div class="cta">
+          <button id="playBtn" class="btn primary" type="button">Jouer maintenant</button>
+          <button id="installHero" class="btn glass" type="button">⬇ Installer TalcoAeronautics</button>
+        </div>
+      </div>
+
+      <div class="len">
+        <span>Questions</span>
+        <div class="seg" role="radiogroup" aria-label="Nombre de questions" id="lenSeg"></div>
+      </div>
+      <div id="modes" class="grid"></div>
+      <button id="revBtn" class="btn wide warn" type="button" hidden></button>
+    </section>
+
+    <!-- Quiz -->
+    <section id="view-quiz" class="view" hidden aria-live="polite">
+      <div class="qtop">
+        <button id="quitBtn" class="round" type="button" aria-label="Quitter le quiz">✕</button>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="barFill"></i></div>
+        <span id="qCount" class="count"></span>
+      </div>
+      <div class="streak" id="streak" hidden></div>
+      <h2 id="qText" class="question"></h2>
+      <div id="opts" class="opts"></div>
+      <div id="fb" class="fb" hidden></div>
+      <button id="nextBtn" class="btn primary wide" type="button" hidden>Suivant</button>
+    </section>
+
+    <!-- Résultat -->
+    <section id="view-result" class="view" hidden>
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="52" class="rbg"/><circle id="ringFg" cx="60" cy="60" r="52" class="rfg"/>
+        </svg>
+        <div class="rtxt"><b id="scoreNum"></b><small id="scorePct"></small></div>
+      </div>
+      <p id="scoreMsg" class="smsg"></p>
+      <div id="review"></div>
+      <div class="row">
+        <button id="againBtn" class="btn primary" type="button">Rejouer</button>
+        <button id="homeBtn" class="btn glass" type="button">Accueil</button>
+      </div>
+    </section>
+
+    <!-- Fiches -->
+    <section id="view-fiches" class="view" hidden>
+      <h2 class="vt">Fiches aéroports</h2>
+      <input id="search" type="search" placeholder="Rechercher : nom, IATA, OACI, ville, région…" aria-label="Rechercher un aéroport" autocomplete="off">
+      <div id="list" class="list"></div>
+    </section>
+
+    <!-- Stats -->
+    <section id="view-stats" class="view" hidden>
+      <h2 class="vt">Progression</h2>
+      <div id="stats"></div>
+      <button id="resetBtn" class="btn glass wide" type="button">Réinitialiser</button>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navigation principale">
+    <button data-view="home" class="on" type="button"><span aria-hidden="true">✈</span>Quiz</button>
+    <button data-view="fiches" type="button"><span aria-hidden="true">📖</span>Fiches</button>
+    <button data-view="stats" type="button"><span aria-hidden="true">📊</span>Stats</button>
+  </nav>
+
+  <dialog id="installDlg">
+    <form method="dialog">
+      <img src="icons/icon-192.png" alt="" width="72" height="72">
+      <h3>Installer TalcoAeronautics</h3>
+      <p id="installHow"></p>
+      <button class="btn primary wide" type="submit">Compris</button>
+    </form>
+  </dialog>
+
+  <p id="offline" class="toast" hidden></p>
+
+  <script src="js/data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
