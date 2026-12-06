@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>TalcoAeronautics</title>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+<linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+<radialGradient id="s" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/>
+<rect width="512" height="512" rx="112" fill="url(#s)"/>
+<circle cx="256" cy="256" r="178" fill="none" stroke="#fbbf24" stroke-width="14" stroke-dasharray="3 30" stroke-linecap="round" opacity=".95"/>
+<g transform="rotate(40 256 256)" fill="url(#p)">
+<path d="M256 84C268 84 275 108 277 150L277 212L428 292L428 330L277 286L277 368L334 406L334 436L256 414L178 436L178 406L235 368L235 286L84 330L84 292L235 212L235 150C237 108 244 84 256 84Z"/>
+</g>
+</svg>
